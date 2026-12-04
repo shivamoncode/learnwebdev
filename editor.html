@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Write HTML, CSS, and JavaScript in tabs and see live results immediately in an interactive preview iframe." />
+  <title>Live Code Editor — Learn Web Dev</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lwd_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Learn Web Dev</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+
+      <div id="navDrawer" class="nav-drawer">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="editor.html" aria-current="page">Code Editor</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="cheatsheet.html">Cheat Sheet</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="headerSearchInput">Search lessons</label>
+          <input id="headerSearchInput" type="search" placeholder="Search lessons..." autocomplete="off" />
+          <div id="headerSearchResults" class="search-dropdown" role="region" aria-label="Search results"></div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">🌙</span><span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px;">
+        <div>
+          <h1 style="margin: 0 0 4px; font-size: 1.65rem;">Live Code Editor</h1>
+          <p id="editorActiveTitle" style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">Welcome Starter</p>
+        </div>
+        <span style="font-size: 0.84rem; color: var(--text-subtle);">Tip: Press <code class="inline-code">Ctrl + Enter</code> to force Run</span>
+      </div>
+
+      <div class="editor-toolbar">
+        <div class="editor-controls-left">
+          <label for="editorPresetSelect" style="font-weight: 700; font-size: 0.9rem;">Load Example:</label>
+          <select id="editorPresetSelect" class="editor-select"></select>
+        </div>
+
+        <div class="editor-controls-right">
+          <label class="autorun-label">
+            <input id="autoRunToggle" type="checkbox" checked />
+            <span>Auto-run</span>
+          </label>
+          <button id="runCodeBtn" type="button" class="btn btn-primary btn-sm">▶ Run</button>
+          <button id="resetCodeBtn" type="button" class="btn btn-secondary btn-sm">↻ Reset</button>
+          <button id="clearCodeBtn" type="button" class="btn btn-secondary btn-sm">Clear</button>
+          <button id="viewportToggleBtn" type="button" class="btn btn-secondary btn-sm" aria-pressed="false">📱 Mobile (375px)</button>
+        </div>
+      </div>
+
+      <div class="editor-workspace">
+        <!-- Left Code Editor Pane -->
+        <section class="editor-pane" aria-label="Code editor tabs">
+          <div class="pane-header">
+            <div class="editor-tabs" role="tablist" aria-label="Code language tabs">
+              <button type="button" role="tab" class="editor-tab is-active" data-editor-tab="html" aria-selected="true">HTML</button>
+              <button type="button" role="tab" class="editor-tab" data-editor-tab="css" aria-selected="false">CSS</button>
+              <button type="button" role="tab" class="editor-tab" data-editor-tab="js" aria-selected="false">JS</button>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-subtle);">Sandboxed Preview</span>
+          </div>
+          <div class="code-textarea-wrap">
+            <textarea
+              id="editorTextarea"
+              class="code-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              aria-label="HTML code editor"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Right Live Preview + Console Pane -->
+        <section class="preview-pane" aria-label="Live preview output">
+          <div class="pane-header">
+            <strong style="font-size: 0.9rem;">Live Preview</strong>
+            <span id="previewStatus" style="font-size: 0.8rem; color: var(--text-subtle);">Ready</span>
+          </div>
+          <div class="preview-frame-wrap">
+            <iframe
+              id="previewIframe"
+              class="preview-iframe"
+              title="Live code preview"
+              sandbox="allow-scripts allow-modals allow-forms"
+            ></iframe>
+          </div>
+          <div class="console-panel">
+            <div class="console-header">
+              <span>Console Output</span>
+              <button id="clearConsoleBtn" type="button" class="code-btn" style="padding: 2px 8px; font-size: 0.75rem;">Clear</button>
+            </div>
+            <div id="consoleOutput" class="console-output" aria-live="polite">
+              <div class="console-empty">Console output (console.log / errors) will appear here...</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Learn Web Dev</strong> · Built with plain HTML, CSS &amp; JavaScript for GitHub Pages.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="quiz.html">Quizzes</a>
+        <a href="projects.html">Mini Projects</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

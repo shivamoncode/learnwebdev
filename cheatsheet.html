@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quick reference cheat sheet of essential HTML tags, CSS selectors and Flexbox/Grid rules, and JavaScript syntax." />
+  <title>Quick Cheat Sheet — Learn Web Dev</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lwd_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Learn Web Dev</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+
+      <div id="navDrawer" class="nav-drawer">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="editor.html">Code Editor</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="cheatsheet.html" aria-current="page">Cheat Sheet</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="headerSearchInput">Search lessons</label>
+          <input id="headerSearchInput" type="search" placeholder="Search lessons..." autocomplete="off" />
+          <div id="headerSearchResults" class="search-dropdown" role="region" aria-label="Search results"></div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">🌙</span><span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <h1 style="margin: 0;">HTML, CSS &amp; JavaScript Cheat Sheet</h1>
+        <p>Keep this page handy while building your mini projects. Filter by language or search any snippet and click Copy.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px;">
+        <div class="filter-pills" style="margin-bottom: 0;" role="group" aria-label="Filter cheat sheet by language">
+          <button type="button" class="filter-pill is-active" data-cheat-filter="all">All</button>
+          <button type="button" class="filter-pill" data-cheat-filter="html">HTML Tags</button>
+          <button type="button" class="filter-pill" data-cheat-filter="css">CSS Rules</button>
+          <button type="button" class="filter-pill" data-cheat-filter="js">JavaScript</button>
+        </div>
+
+        <div class="form-field" style="min-width: 240px; flex: 1; max-width: 340px;">
+          <label class="sr-only" for="cheatSearchInput">Filter cheat sheet</label>
+          <input id="cheatSearchInput" class="form-input" type="search" placeholder="Filter snippets (e.g. grid, loop, form)..." />
+        </div>
+      </div>
+
+      <section id="cheatSheetGrid" class="grid-3" aria-live="polite">
+        <!-- Populated by js/main.js -->
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Learn Web Dev</strong> · Built with plain HTML, CSS &amp; JavaScript for GitHub Pages.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="editor.html">Live Editor</a>
+        <a href="quiz.html">Quizzes</a>
+        <a href="projects.html">Mini Projects</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn HTML, CSS, and JavaScript step by step with beginner lessons, a live code editor, quizzes, and mini projects." />
+  <title>Learn Web Dev — HTML, CSS &amp; JavaScript for Beginners</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lwd_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Learn Web Dev</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+
+      <div id="navDrawer" class="nav-drawer">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="editor.html">Code Editor</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="cheatsheet.html">Cheat Sheet</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="headerSearchInput">Search lessons</label>
+          <input id="headerSearchInput" type="search" placeholder="Search lessons..." autocomplete="off" />
+          <div id="headerSearchResults" class="search-dropdown" role="region" aria-label="Search results"></div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">🌙</span><span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero fade-in">
+        <div>
+          <span class="hero-eyebrow">✨ 100% Free · Zero Setup · Beginner Friendly</span>
+          <h1>Learn HTML, CSS &amp; JavaScript Step by Step</h1>
+          <p class="hero-subtitle">
+            Build real web pages from scratch through bite-sized lessons, an instant live code editor, interactive quizzes, and hands-on mini projects. Your progress saves right in your browser.
+          </p>
+          <div class="hero-cta">
+            <a id="heroPrimaryCta" class="btn btn-primary" href="course.html?course=html">Start Learning HTML →</a>
+            <a class="btn btn-secondary" href="editor.html">Try Live Code Editor</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-illustration.svg" alt="Preview of the Learn Web Dev HTML, CSS, and JavaScript live editor and quiz progress" width="520" height="380" />
+        </div>
+      </section>
+
+      <!-- Overall Progress Tracker -->
+      <section class="card progress-banner" aria-label="Your overall learning progress">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 10px;">
+            <h2 style="margin: 0; font-size: 1.15rem;">Your Learning Progress</h2>
+            <span id="overallProgressText" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">0 of 30 lessons completed (0%)</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div class="stat-pill">
+            <div id="statLessonsDone" class="stat-value">0/30</div>
+            <div class="stat-label">Lessons Done</div>
+          </div>
+          <div class="stat-pill">
+            <div id="statQuizzesTaken" class="stat-value">0/30</div>
+            <div class="stat-label">Quizzes Taken</div>
+          </div>
+          <div class="stat-pill">
+            <div id="statQuizAvg" class="stat-value">—</div>
+            <div class="stat-label">Avg Quiz Score</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keyword Search Section -->
+      <section class="card home-search-box" aria-label="Find a lesson by keyword">
+        <div style="margin-bottom: 10px;">
+          <h2 style="margin: 0 0 4px; font-size: 1.15rem;">Find Any Lesson by Keyword</h2>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">
+            Type a tag or topic like <code class="inline-code">flexbox</code>, <code class="inline-code">forms</code>, <code class="inline-code">arrays</code>, or <code class="inline-code">events</code>.
+          </p>
+        </div>
+        <div class="search-input-group">
+          <label class="sr-only" for="homeSearchInput">Search lessons by keyword</label>
+          <input id="homeSearchInput" type="search" placeholder="Search 30 HTML, CSS, and JavaScript lessons..." />
+          <button id="homeSearchClear" type="button" class="btn btn-secondary" hidden>Clear</button>
+        </div>
+        <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
+      </section>
+
+      <!-- 3 Core Courses -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Choose a Course to Begin</h2>
+          <p>Follow the recommended path from HTML structure to CSS styling and JavaScript interactivity—or jump into any topic you want.</p>
+        </div>
+        <div id="courseCardsGrid" class="grid-3">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </section>
+
+      <!-- 4-Step Working Style -->
+      <section class="section">
+        <div class="section-header">
+          <h2>How Learn Web Dev Works</h2>
+          <p>A simple four-step loop designed so absolute beginners build confidence with every lesson.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge badge-html">Step 1</span>
+            <h3 style="margin: 10px 0 6px; font-size: 1.05rem;">Read &amp; Understand</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Short plain-English explanations without confusing jargon.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-css">Step 2</span>
+            <h3 style="margin: 10px 0 6px; font-size: 1.05rem;">Try it Yourself</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Open any example in the Live Editor and watch HTML, CSS &amp; JS run instantly.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-js">Step 3</span>
+            <h3 style="margin: 10px 0 6px; font-size: 1.05rem;">Check with Quizzes</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Instant right/wrong feedback with clear explanations and saved scores.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-success">Step 4</span>
+            <h3 style="margin: 10px 0 6px; font-size: 1.05rem;">Build Mini Projects</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Create a Portfolio Page, Responsive Card Grid, and To-Do App step by step.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini Projects Preview -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Hands-On Mini Projects</h2>
+          <p>Turn lessons into real projects you can customize in the live editor and share online.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card card-interactive">
+            <span class="badge badge-html">HTML + CSS</span>
+            <h3 style="margin: 10px 0 6px;">Personal Portfolio Page</h3>
+            <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.94rem;">Build your own semantic developer bio page with sections, skills list, and contact link.</p>
+            <a class="btn btn-secondary btn-sm" href="projects.html#project-portfolio">View Guide →</a>
+          </article>
+          <article class="card card-interactive">
+            <span class="badge badge-css">CSS Grid &amp; Flex</span>
+            <h3 style="margin: 10px 0 6px;">Responsive Card Layout</h3>
+            <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.94rem;">Design an adaptive multi-column card grid with smooth hover lift effects.</p>
+            <a class="btn btn-secondary btn-sm" href="projects.html#project-cards">View Guide →</a>
+          </article>
+          <article class="card card-interactive">
+            <span class="badge badge-js">JavaScript DOM</span>
+            <h3 style="margin: 10px 0 6px;">Interactive To-Do App</h3>
+            <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.94rem;">Add tasks, toggle completion, count remaining items, and delete tasks dynamically.</p>
+            <a class="btn btn-secondary btn-sm" href="projects.html#project-todo">View Guide →</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Learn Web Dev</strong> · Built with plain HTML, CSS &amp; JavaScript for GitHub Pages.
+      </div>
+      <div class="footer-links">
+        <a href="course.html">Courses</a>
+        <a href="editor.html">Live Editor</a>
+        <a href="quiz.html">Quizzes</a>
+        <a href="projects.html">Mini Projects</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

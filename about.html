@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Learn Web Dev, how browser progress works, and how to get in touch." />
+  <title>About &amp; Contact — Learn Web Dev</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lwd_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Learn Web Dev</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+
+      <div id="navDrawer" class="nav-drawer">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="editor.html">Code Editor</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="cheatsheet.html">Cheat Sheet</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="headerSearchInput">Search lessons</label>
+          <input id="headerSearchInput" type="search" placeholder="Search lessons..." autocomplete="off" />
+          <div id="headerSearchResults" class="search-dropdown" role="region" aria-label="Search results"></div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">🌙</span><span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <h1 style="margin: 0;">About Learn Web Dev</h1>
+        <p>A lightweight, zero-framework web platform built so absolute beginners can learn HTML, CSS, and JavaScript at their own pace.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- About & Data Controls -->
+        <section class="card" style="display: flex; flex-direction: column; gap: 14px;">
+          <h2 style="margin: 0;">Why Learn Web Dev?</h2>
+          <p style="margin: 0; color: var(--text-muted);">
+            Many coding tutorials jump straight into complex tools before explaining the fundamentals. Learn Web Dev focuses purely on the three core languages of the browser: <strong>HTML</strong> for structure, <strong>CSS</strong> for design, and <strong>JavaScript</strong> for interactivity.
+          </p>
+          <p style="margin: 0; color: var(--text-muted);">
+            The site itself is crafted with plain HTML, CSS, and Vanilla JavaScript—so you can read its source files directly, customize lessons in <code class="inline-code">data/lessons.js</code>, and host it free on GitHub Pages.
+          </p>
+
+          <div style="background: var(--bg-surface-alt); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px;">
+            <h3 style="margin: 0 0 6px; font-size: 1rem;">Privacy &amp; Progress Storage</h3>
+            <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted);">
+              No account or login is required. Completed lessons, quiz scores, and dark/light theme preference stay privately in your browser's <code class="inline-code">localStorage</code>.
+            </p>
+            <button id="resetProgressBtn" type="button" class="btn btn-danger-outline btn-sm">
+              Reset All Saved Progress
+            </button>
+            <div id="resetProgressStatus" class="form-status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="card">
+          <h2 style="margin: 0 0 8px;">Send Feedback or Questions</h2>
+          <p style="margin: 0 0 16px; font-size: 0.92rem; color: var(--text-muted);">
+            Suggest a new lesson, report a typo, or share a mini project you built!
+          </p>
+
+          <form id="contactForm" style="display: flex; flex-direction: column; gap: 14px;" novalidate>
+            <div class="form-field">
+              <label for="contactName">Your Name</label>
+              <input id="contactName" class="form-input" type="text" placeholder="e.g. Jordan Lee" required />
+            </div>
+
+            <div class="form-field">
+              <label for="contactEmail">Email Address</label>
+              <input id="contactEmail" class="form-input" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="contactTopic">Topic</label>
+              <select id="contactTopic" class="form-select">
+                <option value="General Question">General Question</option>
+                <option value="Lesson Feedback">Lesson Feedback</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Project Showcase">Project Showcase</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" class="form-textarea" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="contactStatus" class="form-status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Learn Web Dev</strong> · Built with plain HTML, CSS &amp; JavaScript for GitHub Pages.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="editor.html">Live Editor</a>
+        <a href="quiz.html">Quizzes</a>
+        <a href="projects.html">Mini Projects</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
